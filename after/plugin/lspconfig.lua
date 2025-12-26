@@ -23,8 +23,6 @@ cmp.setup({
     })
 })
 
-local lspconfig = require('lspconfig')
-
 local opts = {}
 local on_attach = function(client, bufnr)
     vim.keymap.set('n', '<leader>ld', vim.lsp.buf.declaration, opts)
@@ -44,7 +42,7 @@ end
 
 local capabilities = require("cmp_nvim_lsp").default_capabilities()
 
-lspconfig.lua_ls.setup {
+vim.lsp.config("lua_ls", {
     capabilities = capabilities,
     on_attach = on_attach,
     settings = {
@@ -54,28 +52,35 @@ lspconfig.lua_ls.setup {
             }
         }
     }
-}
+})
 
-lspconfig.rust_analyzer.setup {
+vim.lsp.config("rust_analyzer", {
     capabilities = capabilities,
     on_attach = on_attach,
-}
+})
 
-lspconfig.pyright.setup {
+vim.lsp.config("pyright", {
     capabilities = capabilities,
     on_attach = on_attach,
-}
+})
 
-lspconfig.elixirls.setup {
+vim.lsp.config("elixirls", {
     cmd = { "C:\\Users\\geenk\\elixir-ls\\language_server.bat" },
     capabilities = capabilities,
     on_attach = on_attach,
-}
+})
 
-lspconfig.julials.setup {
+vim.lsp.config("julials", {
     capabilities = capabilities,
     on_attach = on_attach,
-}
+})
+
+
+vim.lsp.config("gdscript", {
+    capabilities = capabilities,
+    on_attach = on_attach,
+})
+
 -- require('lspconfig.configs').sql = {
 --     default_config = {
 --         cmd = { "C:\\Users\\geenk\\elixir-ls\\language_server.bat" }, 

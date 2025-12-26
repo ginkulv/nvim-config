@@ -18,6 +18,7 @@ o.shell = 'powershell'
 o.cursorline = true
 o.statusline = [[%<%f %{FugitiveStatusline()} %h%m%r%= %l/%L ]]
 
+adslka
 g.netrw_banner = 0
 g.netwr_liststyle = 3
 
