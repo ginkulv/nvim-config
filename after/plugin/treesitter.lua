@@ -1,8 +1,9 @@
 require('nvim-treesitter.config').setup {
-    ensure_installed = { "lua", "rust", "elixir", "python", "c", "julia", "xml", "json", "gdscript", "vim" },
+    ensurea_installed = { "markdown", "gdscript", "lua" },
+    install_dir = vim.fn.stdpath('data') .. "/site/myparsers",
+    autoinstall = true,
     highlight = {
-        enable = true,
-        disable = "help"
+        enable = true
     },
     indent = {
         enable = true
@@ -10,3 +11,4 @@ require('nvim-treesitter.config').setup {
 }
 
 require('nvim-treesitter.install').compilers = { "zig" }
+require('nvim-treesitter.install').prefer_git = true

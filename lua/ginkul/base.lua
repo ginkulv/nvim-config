@@ -1,14 +1,17 @@
 local o = vim.o
 local g = vim.g
-local api = vim.api
 
 g.mapleader = ' '
 
 o.number = true
 o.relativenumber = true
 o.termguicolors = true
+o.signcolumn = "yes"
 o.splitright = true
 o.splitbelow = true
+o.scrolloff = 10
+o.sidescrolloff = 8
+
 o.tabstop = 4
 o.shiftwidth = 4
 o.softtabstop = -1
@@ -17,48 +20,21 @@ o.expandtab = true
 o.shell = 'powershell'
 o.cursorline = true
 o.statusline = [[%<%f %{FugitiveStatusline()} %h%m%r%= %l/%L ]]
+o.winborder = "rounded"
 
-adslka
-g.netrw_banner = 0
-g.netwr_liststyle = 3
+o.ignorecase = true
+o.smartcase = true
+o.incsearch = true
 
-local yankGrp = api.nvim_create_augroup("YankHighlight", { clear = true })
-api.nvim_create_autocmd("TextYankPost", {
+vim.keymap.set('n', '<leader>h', '<cmd>nohl<cr>')
+vim.keymap.set('n', '<C-u>', '<C-u>zz')
+vim.keymap.set('n', '<C-d>', '<C-d>zz')
+
+
+local yankGrp = vim.api.nvim_create_augroup("YankHighlight", { clear = true })
+vim.api.nvim_create_autocmd("TextYankPost", {
 	command = "silent! lua vim.highlight.on_yank()",
     group = yankGrp,
 })
-
-vim.keymap.set('n', '<leader>e', vim.cmd.Ex)
-vim.keymap.set('n', '<leader>co', vim.cmd.copen)
-vim.keymap.set('n', '<leader>cc', vim.cmd.cclose)
-vim.keymap.set('n', '<leader>cj', vim.cmd.cnext)
-vim.keymap.set('n', '<leader>ck', vim.cmd.cprevious)
-
-vim.keymap.set('n', '<leader>h', '<cmd>nohl<cr>')
-
-vim.api.nvim_create_autocmd({ 'BufEnter', 'BufNewFile' }, {
-  pattern = '*.pgsql',
-  command = 'set filetype=pgsql | set ft=sql'
-})
-
-vim.api.nvim_create_autocmd({"BufEnter", "BufWinEnter"}, {
-    pattern = {'*.pgsql'},
-    callback = function(_)
-        vim.lsp.start({
-            name = 'pg_lsp',
-            cmd = {'escript.exe', 'C:\\Users\\geenk\\projects\\pg_lsp\\pg_lsp.escript'},
-            root_dir = vim.fs.dirname(vim.fs.find({'mix.exs'})[1]),
-        })
-    end
-})
-
-function send_text()
-    local vstart = vim.fn.getpos("'<")
-    local vend = vim.fn.getpos("'>")
-
-    local line_start = vstart[2]
-    local line_end = vend[2]
-
-    local lines = vim.fn.getline(line_start, line_end)
-    print(lines)
-end
+g.netrw_banner = 0
+g.netwr_liststyle = 3

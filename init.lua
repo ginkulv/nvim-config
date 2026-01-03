@@ -2,6 +2,6 @@ require('ginkul.base')
 require('ginkul.packer')
 
 vim.cmd 'colorscheme vague'
-
-vim.cmd[[highlight Normal guibg=none]]
-vim.cmd[[highlight LineNr guibg=none]]
+-- vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
+ vim.api.nvim_set_hl(0, "NormalNC", { bg = "none" })
+ vim.api.nvim_set_hl(0, "EndOfBuffer", { bg = "none" })
